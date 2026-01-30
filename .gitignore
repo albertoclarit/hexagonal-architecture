@@ -1,0 +1,32 @@
+# Gradle
+.gradle/
+build/
+
+# IntelliJ IDEA
+.idea/
+*.iml
+*.ipr
+*.iws
+out/
+
+# VS Code
+.vscode/
+
+# OS
+.DS_Store
+
+# Logs
+*.log
+
+# Spring Boot
+logs/
+
+# Java
+*.class
+hs_err_pid*
+
+# Annotation processing / generated sources
+**/generated/
+
+# Local environment
+.env
