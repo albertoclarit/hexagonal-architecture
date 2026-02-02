@@ -75,16 +75,11 @@ This project applies **Hexagonal Architecture** by separating the system into:
  │   ├── Course.java
  │   ├── Enrollment.java
  │   └── Student.java
- └── repository/
-     ├── CourseRepository.java
-     ├── EnrollmentRepository.java
-     └── StudentRepository.java
 ```
 
 - `domain/model`
   - **Role**: Core business objects (immutable domain records).
-- `domain/repository`
-  - **Role**: Domain repository contracts (conceptual interfaces). In this codebase, the actual ports used by the application are defined under `application/port/outbound`.
+- **Note**: This project intentionally keeps persistence abstractions as **outbound ports** under `application/port/outbound` (instead of domain-level repository interfaces) to keep one clear Hexagonal style.
 
 ## Application Layer (`application/`)
 
@@ -109,10 +104,6 @@ This project applies **Hexagonal Architecture** by separating the system into:
  │   ├── CourseService.java
  │   ├── EnrollmentService.java
  │   └── StudentService.java
- └── usecase/
-     ├── course/
-     ├── enrollment/
-     └── student/
 ```
 
 ### `application/port/inbound`
@@ -133,11 +124,6 @@ This project applies **Hexagonal Architecture** by separating the system into:
 
 - **Role**: Application services implementing inbound ports.
 - **Note**: `EnrollmentService` publishes an outbound Kafka event after a successful enrollment.
-
-### `application/usecase`
-
-- **Role**: Use case classes (kept for sample/demo evolution).
-- **Note**: The authoritative “hexagonal” entry points are the inbound ports + services.
 
 ## Adapters (`adapters/`)
 
@@ -255,7 +241,7 @@ This project applies **Hexagonal Architecture** by separating the system into:
 - **Domain** has no dependency on Spring/JPA/Kafka.
 - **Application** depends only on:
   - Domain
-  - Port interfaces
+  - Port interfaces (inbound/outbound)
 - **Adapters** depend on:
   - Application ports
   - Frameworks (Spring MVC, Spring Data JPA, Spring Kafka)
