@@ -31,36 +31,42 @@ public class CourseController {
 
     private final CourseUseCases courseUseCases;
     private final EnrollmentUseCases enrollmentUseCases;
+    private final CourseWebMapper courseWebMapper;
+    private final StudentWebMapper studentWebMapper;
 
     public CourseController(
             CourseUseCases courseUseCases,
-            EnrollmentUseCases enrollmentUseCases
+            EnrollmentUseCases enrollmentUseCases,
+            CourseWebMapper courseWebMapper,
+            StudentWebMapper studentWebMapper
     ) {
         this.courseUseCases = courseUseCases;
         this.enrollmentUseCases = enrollmentUseCases;
+        this.courseWebMapper = courseWebMapper;
+        this.studentWebMapper = studentWebMapper;
     }
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
     public CourseResponse create(@Valid @RequestBody CourseCreateRequest request) {
         Course created = courseUseCases.create(request.code(), request.title());
-        return CourseWebMapper.toResponse(created);
+        return courseWebMapper.toResponse(created);
     }
 
     @GetMapping("/{courseId}")
     public CourseResponse get(@PathVariable UUID courseId) {
-        return CourseWebMapper.toResponse(courseUseCases.get(courseId));
+        return courseWebMapper.toResponse(courseUseCases.get(courseId));
     }
 
     @GetMapping
     public List<CourseResponse> list() {
-        return courseUseCases.list().stream().map(CourseWebMapper::toResponse).toList();
+        return courseUseCases.list().stream().map(courseWebMapper::toResponse).toList();
     }
 
     @PutMapping("/{courseId}")
     public CourseResponse update(@PathVariable UUID courseId, @Valid @RequestBody CourseUpdateRequest request) {
         Course updated = courseUseCases.update(courseId, request.code(), request.title());
-        return CourseWebMapper.toResponse(updated);
+        return courseWebMapper.toResponse(updated);
     }
 
     @DeleteMapping("/{courseId}")
@@ -72,6 +78,6 @@ public class CourseController {
     @GetMapping("/{courseId}/students")
     public List<StudentResponse> listStudents(@PathVariable UUID courseId) {
         List<Student> students = enrollmentUseCases.listStudentsInCourse(courseId);
-        return students.stream().map(StudentWebMapper::toResponse).toList();
+        return students.stream().map(studentWebMapper::toResponse).toList();
     }
 }

@@ -18,15 +18,17 @@ import java.util.UUID;
 public class EnrollmentController {
 
     private final EnrollmentUseCases enrollmentUseCases;
+    private final EnrollmentWebMapper enrollmentWebMapper;
 
-    public EnrollmentController(EnrollmentUseCases enrollmentUseCases) {
+    public EnrollmentController(EnrollmentUseCases enrollmentUseCases, EnrollmentWebMapper enrollmentWebMapper) {
         this.enrollmentUseCases = enrollmentUseCases;
+        this.enrollmentWebMapper = enrollmentWebMapper;
     }
 
     @PostMapping("/students/{studentId}/courses/{courseId}")
     @ResponseStatus(HttpStatus.CREATED)
     public EnrollmentResponse enroll(@PathVariable UUID studentId, @PathVariable UUID courseId) {
         Enrollment enrollment = enrollmentUseCases.enroll(studentId, courseId);
-        return EnrollmentWebMapper.toResponse(enrollment);
+        return enrollmentWebMapper.toResponse(enrollment);
     }
 }

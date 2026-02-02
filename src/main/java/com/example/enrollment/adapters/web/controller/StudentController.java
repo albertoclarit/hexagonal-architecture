@@ -26,34 +26,37 @@ import java.util.UUID;
 public class StudentController {
 
     private final StudentUseCases studentUseCases;
+    private final StudentWebMapper studentWebMapper;
 
     public StudentController(
-            StudentUseCases studentUseCases
+            StudentUseCases studentUseCases,
+            StudentWebMapper studentWebMapper
     ) {
         this.studentUseCases = studentUseCases;
+        this.studentWebMapper = studentWebMapper;
     }
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
     public StudentResponse create(@Valid @RequestBody StudentCreateRequest request) {
         Student created = studentUseCases.create(request.firstName(), request.lastName(), request.email());
-        return StudentWebMapper.toResponse(created);
+        return studentWebMapper.toResponse(created);
     }
 
     @GetMapping("/{studentId}")
     public StudentResponse get(@PathVariable UUID studentId) {
-        return StudentWebMapper.toResponse(studentUseCases.get(studentId));
+        return studentWebMapper.toResponse(studentUseCases.get(studentId));
     }
 
     @GetMapping
     public List<StudentResponse> list() {
-        return studentUseCases.list().stream().map(StudentWebMapper::toResponse).toList();
+        return studentUseCases.list().stream().map(studentWebMapper::toResponse).toList();
     }
 
     @PutMapping("/{studentId}")
     public StudentResponse update(@PathVariable UUID studentId, @Valid @RequestBody StudentUpdateRequest request) {
         Student updated = studentUseCases.update(studentId, request.firstName(), request.lastName(), request.email());
-        return StudentWebMapper.toResponse(updated);
+        return studentWebMapper.toResponse(updated);
     }
 
     @DeleteMapping("/{studentId}")

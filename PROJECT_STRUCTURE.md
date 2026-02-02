@@ -177,11 +177,8 @@ This project applies **Hexagonal Architecture** by separating the system into:
  │   ├── EnrollmentEntity.java
  │   └── StudentEntity.java
  ├── mapper/
- │   ├── CourseMapper.java
  │   ├── CourseMapStruct.java
- │   ├── EnrollmentMapper.java
  │   ├── EnrollmentMapStruct.java
- │   ├── StudentMapper.java
  │   └── StudentMapStruct.java
  └── springdata/
      ├── CourseJpaRepository.java
@@ -197,9 +194,7 @@ This project applies **Hexagonal Architecture** by separating the system into:
   - **Role**: Outbound adapters implementing persistence ports.
 - `mapper/`
   - **Role**: Conversion between domain objects and JPA entities.
-  - **Note**:
-    - MapStruct mappers are the primary mappers used by the JPA adapters.
-    - The legacy manual mappers (`StudentMapper`, `CourseMapper`, `EnrollmentMapper`) still exist in the folder but are no longer used by the persistence adapters.
+  - **Note**: MapStruct mappers are the mappers used by the JPA adapters.
 
 ### Kafka Adapter (`adapters/kafka/`)
 
